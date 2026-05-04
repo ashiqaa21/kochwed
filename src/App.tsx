@@ -17,7 +17,7 @@ export default function App() {
   const handleOpen = () => {
     setIsOpen(true);
     // Longer transition for more premium feel
-    setTimeout(() => setShowContent(true), 1500);
+    setTimeout(() => setShowContent(true), 600);
   };
 
   return (
@@ -31,71 +31,39 @@ export default function App() {
 
       {/* Opening Animation Overlay */}
       <AnimatePresence>
-        {!showContent && (
-          <motion.div 
-            exit={{ opacity: 0, transition: { duration: 1.2, ease: "easeInOut" } }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#fdfcf9]"
-          >
-            <div className="relative w-[90vw] max-w-lg aspect-[4/3] flex items-center justify-center">
-              
-              {/* Envelope Back */}
-              <div className="absolute inset-0 bg-[#f7f5f0] rounded-lg shadow-[0_20px_60px_-15px_rgba(0,0,0,0.2)] border border-black/[0.03]" />
-              
-              {/* Envelope Inside Card (The actual invitation sliding out) */}
-              <motion.div
-                animate={isOpen ? { y: '-65%', opacity: 1, scale: 1.02 } : { y: '0%', opacity: 0, scale: 0.95 }}
-                transition={{ duration: 1.4, delay: 0.4, ease: [0.34, 1.56, 0.64, 1] }}
-                className="absolute inset-x-8 top-8 bottom-8 bg-white shadow-lg z-20 flex flex-col items-center justify-center p-8 text-center border border-wedding-gold/10"
-              >
-                <motion.div
-                   animate={isOpen ? { opacity: 1 } : { opacity: 0 }}
-                   transition={{ delay: 0.8 }}
-                >
-                  <p className="font-sans uppercase text-[9px] tracking-[0.4em] mb-4 text-wedding-gold/60">Exclusive Invitation</p>
-                  <h2 className="font-cursive text-5xl mb-2 text-wedding-ink">Sumaiya & Junaid</h2>
-                  <div className="w-10 h-px bg-wedding-gold/20 mx-auto my-4" />
-                  <p className="font-serif italic text-lg text-wedding-sage">We are getting engaged</p>
-                </motion.div>
-              </motion.div>
+  {!showContent && (
+    <motion.div
+      onClick={handleOpen}
+      exit={{ opacity: 0, transition: { duration: 1.2 } }}
+      className="fixed inset-0 z-[100] flex items-center justify-center cursor-pointer"
+    >
+      {/* BACKGROUND IMAGE */}
+      <img
+        src="/floral-seal.png"   // 👈 your uploaded image
+        alt="invitation"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
 
-              {/* Envelope Flap Top */}
-              <motion.div 
-                style={{ originY: 0 }}
-                animate={isOpen ? { rotateX: 180, zIndex: 10 } : { rotateX: 0, zIndex: 40 }}
-                transition={{ duration: 1, ease: "easeInOut" }}
-                className="absolute inset-0 z-40"
-              >
-                <div 
-                  className="w-full h-full"
-                  style={{
-                    clipPath: 'polygon(0 0, 100% 0, 50% 50%)',
-                    backgroundColor: '#e8e4db',
-                    boxShadow: 'inset 0 2px 10px rgba(0,0,0,0.05)'
-                  }}
-                />
-              </motion.div>
+      {/* CENTER SEAL */}
+      <div className="relative z-10 flex items-center justify-center">
+        <WaxSeal onClick={handleOpen} split={isOpen} />
+      </div>
 
-              {/* Envelope Flaps Sides & Bottom */}
-              <div className="absolute inset-0 z-30" style={{ clipPath: 'polygon(0 0, 50% 50%, 0 100%)', backgroundColor: '#f0ede6' }} />
-              <div className="absolute inset-0 z-30" style={{ clipPath: 'polygon(100% 0, 100% 100%, 50% 50%)', backgroundColor: '#f0ede6' }} />
-              <div className="absolute inset-0 z-30" style={{ clipPath: 'polygon(0 100%, 100% 100%, 50% 50%)', backgroundColor: '#f5f2ed' }} />
-
-              <WaxSeal onClick={handleOpen} split={isOpen} />
-            </div>
-
-            {!isOpen && (
-              <motion.div 
-                animate={{ opacity: [0.4, 0.8, 0.4], y: [0, -5, 0] }}
-                transition={{ duration: 2.5, repeat: Infinity }}
-                className="absolute bottom-20 flex flex-col items-center gap-3"
-              >
-                 <span className="font-sans text-[10px] tracking-[0.6em] text-wedding-sage uppercase">Click to open seal</span>
-                 <ChevronDown size={14} className="text-wedding-sage opacity-50" />
-              </motion.div>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* TEXT */}
+      {!isOpen && (
+        <motion.div
+          animate={{ opacity: [0.4, 1, 0.4], y: [0, -6, 0] }}
+          transition={{ duration: 2.5, repeat: Infinity }}
+          className="absolute bottom-16 flex flex-col items-center text-center"
+        >
+          <span className="text-[10px] tracking-[0.6em] text-gray-500 uppercase">
+            Click to open seal
+          </span>
+        </motion.div>
+      )}
+    </motion.div>
+  )}
+</AnimatePresence>
 
       {/* Main Content (Revealed after opening) */}
       {showContent && (
@@ -115,15 +83,15 @@ export default function App() {
             >
               <h1 className="font-cursive text-5xl sm:text-7xl md:text-9xl mb-4 text-wedding-gold drop-shadow-sm leading-tight">Sumaiya Afnan Khan & Mohammed Junaid Azhar </h1>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-wedding-sage font-sans tracking-[0.2em] uppercase text-[10px] sm:text-xs md:text-sm">
-<span className="text-lg sm:text-2xl md:text-3xl">The 13th of May</span>                <Heart size={12} className="hidden sm:block fill-wedding-gold stroke-none" />
-                <span>Two Thousand Twenty Six</span>
+<span className="text-2xl sm:text-2xl md:text-3xl">The 13th of May</span>                <Heart size={12} className="hidden sm:block fill-wedding-gold stroke-none" />
+                <span className="text-sm sm:text-2xl md:text-3xl">Two Thousand Twenty Six</span>
               </div>
             </motion.div>
           </section>
 
           {/* Intro Text */}
           <section className="max-w-2xl text-center mb-24 md:mb-32 px-6">
-            <p className="font-serif text-lg sm:text-xl md:text-2xl leading-relaxed italic text-opacity-80">
+            <p className="font-serif text-2xl sm:text-xl md:text-2xl leading-relaxed italic text-opacity-80">
               "Love is not just looking at each other, it’s looking in the same direction."
             </p>
             <div className="mt-8 font-sans text-[10px] tracking-[0.4em] uppercase text-wedding-sage">Our Story</div>

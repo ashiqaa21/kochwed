@@ -9,83 +9,54 @@ export const WaxSeal = ({
   onClick: () => void;
   split: boolean;
 }) => {
-  const renderBeads = (side: "left" | "right") => (
-    <motion.div
-      animate={split ? { opacity: 0, scale: 0.8 } : { opacity: 1, scale: 1 }}
-      className={`absolute top-1/2 -translate-y-1/2 flex gap-1 ${
-        side === "left"
-          ? "right-full -translate-x-[2px]"
-          : "left-full translate-x-[2px]"
-      }`}
-    >
-      {Array.from({ length: 15 }).map((_, i) => (
-        <div
-          key={i}
-          className="w-2 h-2 rounded-full bg-white shadow-[inset_-1px_-1px_2px_rgba(0,0,0,0.1),1px_1px_2px_rgba(255,255,255,0.8)]"
-        />
-      ))}
-    </motion.div>
-  );
-
   return (
     <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 z-50">
-      <div className="relative">
-        {renderBeads("left")}
-        {renderBeads("right")}
+      
+      <motion.div
+        onClick={onClick}
+        animate={{
+          scale: split ? [1, 1.05, 0.85] : 1,
+          opacity: split ? 0 : 1,
+          rotate: split ? [0, 3, -3, 0] : 0,
+        }}
+        transition={{ duration: 0.5 }}
+        className="cursor-pointer"
+      >
+        <div className="relative flex items-center justify-center">
 
-        <motion.div
-          onClick={onClick}
-          initial={{ scale: 1 }}
-          animate={{
-            scale: split ? [1, 1.05, 0.85] : 1,
-            opacity: split ? 0 : 1,
-            rotate: split ? [0, 4, -4, 0] : 0,
-          }}
-          transition={{ duration: 0.5 }}
-          className="cursor-pointer"
-        >
-          <div className="relative flex items-center justify-center">
+          {/* MAIN GOLD SEAL */}
+          {/* <div
+            className="
+            w-[150px] h-[150px] rounded-full
+            flex items-center justify-center
+            bg-gradient-to-br from-[#e7c873] via-[#d4af37] to-[#a67c00]
+            shadow-[0_15px_35px_rgba(0,0,0,0.25)]
+          "
+          > */}
+            {/* Outer Shine */}
+            {/* <div className="absolute inset-0 rounded-full bg-white/20 blur-xl opacity-30" /> */}
 
-            {/* Pearl Line */}
-            <div className="absolute w-full flex justify-between px-4 pointer-events-none">
-              {[...Array(24)].map((_, i) => (
-                <div
-                  key={i}
-                  className="w-2 h-2 rounded-full bg-white shadow-[inset_-1px_-1px_2px_rgba(0,0,0,0.1),1px_1px_2px_rgba(255,255,255,0.8)]"
-                  style={{ opacity: i > 9 && i < 15 ? 0 : 1 }}
-                />
-              ))}
-            </div>
-
-            {/* GOLD SEAL */}
-            <div
-              className="relative z-10 w-34 h-34 rounded-full flex items-center justify-center p-[6px]
-              bg-gradient-to-br from-[#d4af37] via-[#f6e27a] to-[#b8962e]
-              shadow-[0_10px_25px_rgba(0,0,0,0.18)]"
-            >
-              {/* Shine Effect */}
-              <div className="absolute inset-0 rounded-full bg-white/20 blur-xl opacity-30" />
-
-              {/* INNER GOLD */}
-              <div
-                className="w-full h-full rounded-full flex items-center justify-center
-                bg-gradient-to-br from-[#fff6d5] via-[#f1d77a] to-[#caa93a]
-                shadow-inner border border-white/40 overflow-hidden"
-              >
-                {/* TEXT */}
-                <span
-                  className="font-cursive text-[2.4rem] text-[#6b5200]
-                  select-none italic leading-none
-                  translate-y-[1px] -translate-x-[4px]"
-                >
-                  S&J
-                </span>
-              </div>
-            </div>
-
-          </div>
-        </motion.div>
-      </div>
+            {/* INNER LAYER */}
+            {/* <div
+              className="
+              w-[85%] h-[85%] rounded-full
+              flex items-center justify-center
+              bg-gradient-to-br from-[#fff3c4] via-[#f1d77a] to-[#caa93a]
+              shadow-inner border border-white/40
+              overflow-hidden
+            "
+            > */}
+              {/* Floral Image */}
+              {/* <img
+                src="" // 👈 ADD YOUR IMAGE HERE
+                alt="floral seal"
+                className="w-[75%] h-[75%] object-contain opacity-90
+                drop-shadow-[0_2px_2px_rgba(0,0,0,0.2)]"
+              /> */}
+            {/* </div> */}
+          {/* </div> */}
+        </div>
+      </motion.div>
     </div>
   );
 };
