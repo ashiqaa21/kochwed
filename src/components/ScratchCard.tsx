@@ -111,10 +111,10 @@ export const ScratchCard = ({ onComplete }: { onComplete: () => void }) => {
           transition={{ type: "spring", stiffness: 100 }}
           className="text-center"
         >
-          <p className="font-cursive text-4xl text-wedding-gold mb-2">Sumaiya & Junaid</p>
+          <p className="font-cursive text-4xl text-wedding-gold mb-2">Arshad & Sabeehah</p>
           <div className="w-12 h-px bg-wedding-gold/30 mx-auto mb-3" />
-          <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-wedding-gold/70 mb-1">Wednesday</p>
-          <p className="font-display text-3xl font-bold tracking-tighter text-wedding-ink">13 MAY 2026</p>
+          <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-wedding-gold/70 mb-1">Thursday</p>
+          <p className="font-display text-3xl font-bold tracking-tighter text-wedding-ink">7 MAY 2026</p>
           <p className="font-sans text-[11px] tracking-widest text-wedding-sage mt-3 italic">Save our date!</p>
         </motion.div>
       </div>

@@ -81,9 +81,9 @@ export default function App() {
                viewport={{ once: true }}
                className="mb-8 px-4"
             >
-              <h1 className="font-cursive text-5xl sm:text-7xl md:text-9xl mb-4 text-wedding-gold drop-shadow-sm leading-tight">Sumaiya Afnan Khan & Mohammed Junaid Azhar </h1>
+              <h1 className="font-cursive text-5xl sm:text-7xl md:text-9xl mb-4 text-wedding-gold drop-shadow-sm leading-tight">Arshad Aboo & Sabeehah </h1>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-wedding-sage font-sans tracking-[0.2em] uppercase text-[10px] sm:text-xs md:text-sm">
-<span className="text-2xl sm:text-2xl md:text-3xl">The 13th of May</span>                <Heart size={12} className="hidden sm:block fill-wedding-gold stroke-none" />
+<span className="text-2xl sm:text-2xl md:text-3xl">The 7th of May</span>                <Heart size={12} className="hidden sm:block fill-wedding-gold stroke-none" />
                 <span className="text-sm sm:text-2xl md:text-3xl">Two Thousand Twenty Six</span>
               </div>
             </motion.div>
@@ -126,7 +126,7 @@ export default function App() {
   <div className="p-6 sm:p-8 md:p-10 border border-wedding-gold/20 inline-block rounded-[40px] sm:rounded-[60px] md:rounded-[100px] relative w-full max-w-2xl bg-white shadow-xl shadow-black/[0.02]">
     
     <h2 className="font-display text-2xl sm:text-3xl md:text-4xl mb-4 italic leading-snug">
-      We look forward to <br/> celebrating with you
+     Nikah at 10:00 AM <br/> Juma Masjid Karukapally
     </h2>
 
     <p className="font-sans text-[10px] tracking-[0.3em] uppercase text-wedding-sage mb-6">
@@ -144,8 +144,7 @@ export default function App() {
 {/* Footer */}
 <footer className="text-center py-8 mb-2 leading-none opacity-40">
   <span className="italic                      text-4xl">
-    Sumaiya&Junaid
-  </span>
+Arshad & Sabeehah </span>
 
   <p className="font-sans text-[10px] tracking-[0.5em] mt-1 uppercase">
     Est. 2026

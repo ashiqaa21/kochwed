@@ -61,20 +61,20 @@ export const EventDetails = () => {
 
           {/* <Calendar className="text-[#b38728] mx-auto mb-6 opacity-60" size={24} strokeWidth={1} /> */}
 
-          <h3 className="font-serif italic text-xl md:text-4xl text-[#86712e] mb-4">
+          <h3 className="font-serif italic  text-2xl md:text-4xl text-[#86712e] mb-4">
             In the name of Allah, the Most Gracious, the Most Merciful.
           </h3>
 
-<div className="mb-8 font-serif text-[#86712e]/90 italic leading-relaxed text-center space-y-4">
+<div className="mb-8 text-xl font-serif text-[#86712e]/90 italic leading-relaxed text-center space-y-4">
 
   <p>
-    With immense joy and gratitude, we invite you to share in the celebration of the Engagement of
+    With immense joy and gratitude, we invite you to share in the celebration of the Wedding of
   </p>
 
   {/* ✨ Highlight Names */}
   <div>
-    <span className="block font-semibold text-2xl md:text-3xl tracking-wide whitespace-nowrap text-[#6b5a25]">
-      Sumaiya & Junaid
+    <span className="block font-semibold text-3xl md:text-3xl tracking-wide whitespace-nowrap text-[#6b5a25]">
+      Arshad & Sabeehah
     </span>
 
     {/* subtle divider */}
@@ -130,7 +130,7 @@ export const EventDetails = () => {
 
     {/* Title */}
     <h3 className="font-serif text-3xl md:text-4xl mb-2 tracking-wide">
-      The Venue
+      The Reception Venue
     </h3>
 
     {/* Location Name */}
@@ -140,13 +140,13 @@ export const EventDetails = () => {
     <div className="w-16 h-[1px] bg-white/40 mx-auto my-2" />
 
     {/* Description */}
-    <p className="text-white/80   text-xl md:text-2xl italic max-w-md mx-auto leading-relaxed mb-7">
-Prestige Convention ,Pillar No.189 Upperpally,Rajendranagar Hyderabad    </p>
+    <p className="text-white/90   text-xl md:text-2xl italic max-w-md mx-auto leading-relaxed mb-7">
+Rena Event hub & convention centre  <br/>
+On 09-05-26 At 7:00PM - 11:00PM </p>
 
     {/* White Premium Button */}
  <a
-  href="https://www.google.com/maps/search/?api=1&query=Prestige+convention+attapur+Hyderabad"
-  target="_blank"
+href ="https://www.google.com/maps/place/Rena+Event+Hub+%26+Convention+Centre/@9.991553,76.2843191,17z/data=!3m1!4b1!4m6!3m5!1s0x3b080d41685ff731:0xa24f3558342ef015!8m2!3d9.991553!4d76.28919!16s%2Fg%2F119wwkj7c?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D"  target="_blank"
   rel="noopener noreferrer"
   className="relative z-30 inline-flex items-center justify-center gap-2 
              px-7 py-4 bg-white text-[#6b5a25] 

@@ -27,7 +27,7 @@ export const Countdown = () => {
     secs: 0,
   });
 
-  const weddingDate = new Date("2026-05-14T16:00:00").getTime();
+  const weddingDate = new Date("2026-05-07T16:00:00").getTime();
 
   useEffect(() => {
     const timer = setInterval(() => {
